@@ -1,0 +1,25 @@
+{
+  "name": "สำนักการศึกษา - Edu Smart Hub SSK",
+  "short_name": "Edu Smart Hub",
+  "description": "ระบบบริหารจัดการงบประมาณและติดตามสถานะงาน สำนักการศึกษา",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#091124",
+  "theme_color": "#091124",
+  "icons": [
+    {
+      "src": "https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
