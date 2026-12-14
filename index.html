@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>สำนักการศึกษา - Edu Smart Hub SSK</title>
+  <meta name="theme-color" content="#091124">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Edu Smart Hub">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w512">
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w192">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #091124;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbwvG9Iv6tsWCZMASjJtlgazZxs1GcgqA06P1GOXb28GCG4xD2NWXETzqrcaxRg6OVyiVg/exec" allow="geolocation; microphone; camera; fullscreen"></iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
