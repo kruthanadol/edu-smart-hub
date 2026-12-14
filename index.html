@@ -2,32 +2,63 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>สำนักการศึกษา - Edu Smart Hub SSK</title>
   <meta name="theme-color" content="#091124">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Edu Smart Hub">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w512">
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w192">
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0; height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; background: #091124;
-      color: #fff; font-family: sans-serif; text-align: center; padding: 20px;
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #091124 0%, #0f172a 100%);
+      color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-align: center; padding: 24px;
     }
-    img { width: 96px; height: 96px; border-radius: 20px; margin-bottom: 16px; }
+    .logo {
+      width: 100px; height: 100px; border-radius: 22px; object-fit: contain;
+      background: #ffffff; padding: 8px; margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    p { font-size: 14px; color: #94a3b8; margin-bottom: 28px; }
+    .loader {
+      width: 32px; height: 32px; border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: #38bdf8; border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin-bottom: 24px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .btn {
-      margin-top: 20px; padding: 14px 28px; background: #2563eb; color: #fff;
-      text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 16px;
+      display: inline-block; padding: 14px 32px; background: #2563eb; color: #ffffff;
+      text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 15px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
     }
   </style>
-  <script>
-    // เปิดเข้าสู่ระบบอัตโนมัติทันที
-    window.location.replace("วางลิงก์เว็บแอป_GAS_ที่ลงท้ายด้วย_exec_ตรงนี้");
-  </script>
 </head>
 <body>
-  <img src="https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w192" alt="Logo">
-  <h3>สำนักการศึกษา - Edu Smart Hub SSK</h3>
-  <p style="color:#94a3b8; font-size:14px;">กำลังเข้าสู่ระบบ...</p>
-  <a class="btn" href="วางลิงก์เว็บแอป_GAS_ที่ลงท้ายด้วย_exec_ตรงนี้">เข้าสู่ระบบด้วยตนเอง</a>
+  <img class="logo" src="https://drive.google.com/thumbnail?id=1Su3fJuzipVTQ52ExrjzeOhCUE62fzHhx&sz=w192" alt="โลโก้สำนักการศึกษา">
+  <h1>สำนักการศึกษา - Edu Smart Hub SSK</h1>
+  <p>กำลังเชื่อมต่อเข้าสู่ระบบ...</p>
+  <div class="loader"></div>
+  <a id="openBtn" class="btn" href="https://script.google.com/macros/s/AKfycbwvG9Iv6tsWCZMASjJtlgazZxs1GcgqA06P1GOXb28GCG4xD2NWXETzqrcaxRg6OVyiVg/exec">เข้าสู่ระบบทันที</a>
+
+  <script>
+    const appUrl = "https://script.google.com/macros/s/AKfycbwvG9Iv6tsWCZMASjJtlgazZxs1GcgqA06P1GOXb28GCG4xD2NWXETzqrcaxRg6OVyiVg/exec";
+    
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // หน่วงเวลา 0.8 วินาทีให้แสดงโลโก้สวยๆ แล้วเปิดเข้าแอปอัตโนมัติ
+    setTimeout(() => {
+      window.location.replace(appUrl);
+    }, 800);
+  </script>
 </body>
 </html>
